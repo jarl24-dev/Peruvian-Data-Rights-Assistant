@@ -36,7 +36,7 @@ rag-peruvian-pdp-assistant/
 │── README.md               # Project documentation
 │
 ├── data/
-│   ├── raw/                # Original Ley N.° 29733 & Regulation PDF/JSON
+│   ├── input/                # Original Ley N.° 29733 & Regulation PDF/JSON
 │   └── output/             # Preprocessed JSONs, chunked data & SQLite vector DB
 │
 ├── embed/
