@@ -216,3 +216,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# csv, tsv, and other data files
+*.csv
+*.tsv
+*.json
+*.db
+*.db-shm
+*.db-wal
+*.pdf
