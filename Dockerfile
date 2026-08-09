@@ -33,6 +33,8 @@ COPY src /app/src
 # Sincronizar el proyecto e instalarlo completamente
 RUN uv sync --frozen --no-dev
 
+RUN uv run python embed/download.py
+
 # Ejecutar el pipeline de ingesta usando uv
 RUN uv run python src/ingest.py
 
