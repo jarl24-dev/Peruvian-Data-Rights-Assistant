@@ -41,4 +41,4 @@ RUN uv run python src/ingest.py
 EXPOSE 8501
 
 # Comando por defecto para correr la app
-CMD ["uv", "run", "streamlit", "run", "src/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["sh", "-c", "uv run python src/db_prep.py && uv run streamlit run src/app.py --server.port=8501 --server.address=0.0.0.0"]

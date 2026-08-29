@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: PostgreSQL
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: user
+    secureJsonData:
+      password: "password"
+    jsonData:
+      database: pdr_assistant
+      sslmode: "disable"
+      postgresVersion: 1600
+    isDefault: true

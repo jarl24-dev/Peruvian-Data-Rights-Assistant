@@ -225,3 +225,6 @@ __marimo__/
 *.db-shm
 *.db-wal
 *.pdf
+
+# Excepción: Incluir los dashboards dentro de la carpeta de Grafana
+!grafana/dashboards/*.json

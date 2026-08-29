@@ -21,7 +21,7 @@ BASE_DIR = Path.cwd()
 RAW_DIR = BASE_DIR / "data" / "input"
 OUT_DIR = BASE_DIR / "data" / "output"
 
-BASE_URL = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=23"
+BASE_URL = "https://cdn.www.gob.pe/uploads/document/file/272360/Ley%20N%C2%BA%2029733.pdf.pdf?v=1618338779"
 DOC_NAME = "Ley_N_29733"
 
 RAW_DIR.mkdir(parents=True, exist_ok=True)

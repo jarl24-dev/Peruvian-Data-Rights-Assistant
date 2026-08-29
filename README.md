@@ -133,6 +133,25 @@ All interactions are logged into a **PostgreSQL** database:
 - Estimated LLM execution cost in USD.
 - User relevance feedback.
 
+An automated **Grafana** instance is integrated into the docker-compose setup. It auto-provisions a pre-configured dashboard reading directly from PostgreSQL with 5 core visualizations:
+
+1. Query Volume by LLM Model (Time Series): Monitors daily traffic and distribution of models used.
+
+2. Response Latency (Stat - Avg & P95): Tracks average and 95th percentile response times to monitor retrieval and LLM delays.
+
+3. OpenAI Cost & Token Consumption (Stat / Bar Chart): Displays total cost in USD alongside prompt and completion token counts.
+
+4. Retrieved Context Relevance (Pie Chart): Visualizes retrieval accuracy categories (RELEVANT, PARTLY_RELEVANT, NON_RELEVANT).
+
+5. User Feedback Score (Stat): Aggregates total positive vs. negative user votes from the Streamlit UI.
+
+Access Grafana at **`http://localhost:3000`** (Credentials: admin / admin).
+
+### Operational Dashboard Overview
+
+![Grafana Monitoring Dashboard](/dashboard.png)  
+*Figure 1: Real-time Grafana dashboard tracking system performance, LLM metrics, and user feedback.*
+
 ---
 
 ## 📦 Containerization & Reproducibility
@@ -161,8 +180,11 @@ The system is fully containerized using Docker and Docker Compose.
    docker compose up --build -d
    ```
 
-4. **Access the Web App:**
-   Open your browser and navigate to **`http://localhost:8501`**.
+4. **Access the Web Services:**
+
+   - Streamlit Web App: **`http://localhost:8501`**
+
+   - Grafana Monitoring Dashboard: **`http://localhost:3000`**
 
 ---
 
@@ -174,7 +196,7 @@ The system is fully containerized using Docker and Docker Compose.
 ✅ **LLM evaluation** – Strict zero-hallucination prompt evaluated with LLM-as-a-judge.  
 ✅ **Interface** – Streamlit Web UI.  
 ✅ **Ingestion pipeline** – Automated ingestion via `src/ingest.py`.  
-✅ **Monitoring** – SQL logging (PostgreSQL) tracking tokens, costs, and latency and feedback from users.  
+✅ **Monitoring** – SQL logging (PostgreSQL) and an auto-provisioned Grafana dashboard with 5 charts monitoring latency, tokens, cost, relevance, and feedback from users.  
 ✅ **Containerization** – Multi-container setup with Docker & Docker Compose.  
 ✅ **Reproducibility** – Managed via `uv` (`pyproject.toml` & `uv.lock`) and Docker Container.
 
