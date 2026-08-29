@@ -42,6 +42,10 @@ rag-peruvian-pdp-assistant/
 ├── embed/
 │   └── embedder.py         # Embedding generation wrapper
 │
+├── grafana/               # Grafana provisioning & dashboard configurations
+│   ├── dashboards/        # Automated JSON dashboard definitions
+│   └── provisioning/      # Datasource and provider provisioning YAMLs
+│
 ├── src/
 │   ├── app.py              # Streamlit Web Interface
 │   ├── assistant.py        # Assistant initialization & entrypoint
